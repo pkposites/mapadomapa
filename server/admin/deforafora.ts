@@ -36,7 +36,7 @@ async function storeIntake(body: Record<string, unknown>) {
   const name = clean(body.nome, 100), phone = clean(body.telefone, 40)
   const service = clean(body.servico, 150), description = clean(body.descricao, 5000), location = clean(body.local, 250)
   const urgency = clean(body.prazo, 100), preference = clean(body.preferencia_contato, 60)
-  if (!name || !/^\d{10,13}$/.test(phone.replace(/\D/g,'')) || !service || !description || !location || !urgency || !preference) throw new ApiError(400, 'missing_fields', 'Pedido incompleto.')
+  if (!name || (phone && !/^\d{10,13}$/.test(phone.replace(/\D/g,''))) || !service || !description || !location || !urgency || !preference) throw new ApiError(400, 'missing_fields', 'Pedido incompleto.')
   // A referência da foto permanece privada. Não se copia a foto ou o contato para a oportunidade pública.
   const photo = clean(body.foto, 2000) || null
   const rows = await query<Row>(`INSERT INTO deforafora_intake
